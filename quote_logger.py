@@ -1,7 +1,8 @@
 import datetime
 import os
+import sys
 
-QUOTES_FILE = "quotes.md"
+QUOTES_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "quotes.md")
 VALID_CATEGORIES = ["inspiration", "funny", "learning"]
 
 
@@ -56,7 +57,18 @@ def save_quote(quote, category):
 
 
 def main():
-    quote, category = get_input()
+    if len(sys.argv) == 3:
+        quote = sys.argv[1].strip()
+        category = sys.argv[2].strip().lower()
+        if not quote:
+            print("Quote cannot be empty.")
+            return
+        if category not in VALID_CATEGORIES:
+            print(f"Invalid category. Choose from: {', '.join(VALID_CATEGORIES)}")
+            return
+    else:
+        quote, category = get_input()
+
     if quote and category:
         save_quote(quote, category)
 
